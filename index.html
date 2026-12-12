@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
+<script src="jiwu-image-gateway.js?v=20261212-1"></script>
 <!-- JIWU_FAILOVER:BEGIN -->
 <script id="jiwu-failover-config">window.JIWU_FAILOVER_CONFIG={"primaryOrigin":"https://jiwu-mac-relay.jiwusales.workers.dev","backupOrigin":"https://jiwu-api.eu1.netbird.services","preferredRoute":"primary"};</script>
 <script id="jiwu-failover-transport" src="jiwu-transport.js?v=20261107-catalog-netbird-1"></script>
@@ -693,6 +694,8 @@ html,body,button,input,select,textarea,dialog,.card .checkmark{font-family:"JIWU
 <dialog id="quantityDialog"><h2 id="quantityName"></h2><div>收藏數量</div><div class="quantity-controls"><button type="button" id="quantityMinus" aria-label="減少一隻">−</button><input id="quantityValue" type="number" min="0" max="9999" step="1" inputmode="numeric" aria-label="收藏數量"><button type="button" id="quantityPlus" aria-label="增加一隻">＋</button></div><div class="quantity-actions"><button type="button" id="quantityCancel">取消</button><button type="button" id="quantitySave">儲存</button></div></dialog>
 <script>
 function fastImg(value){
+  const protectedURL=window.jiwuProtectedImage(String(value||'').trim().split(/\s+/)[0]);
+  if(protectedURL)return protectedURL;
  const url=String(value||'').trim().split(/\s+/)[0]||'';
  return url.replace(/^https:\/\/([^.]+)\.github\.io\/([^/]+)\/(.+)$/,'https://cdn.jsdelivr.net/gh/$1/$2@main/$3')
  .replace(/^https:\/\/raw\.githubusercontent\.com\/([^/]+)\/([^/]+)\/([^/]+)\/(.+)$/,'https://cdn.jsdelivr.net/gh/$1/$2@$3/$4')
