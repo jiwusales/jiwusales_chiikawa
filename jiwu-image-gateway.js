@@ -1,76 +1,53 @@
-// Render existing catalog and saved-cart image links through the private image service.
+// Resolve stored JIWU image links locally. Public reads go straight to GitHub Raw.
 (() => {
-  'use strict';
-  const gateway = 'https://img88.jiwusales.workers.dev';
-  const revision = /^[\da-f]{40}$/i;
-  const refreshEnabled = document.currentScript?.hasAttribute('data-refresh');
-  let versions = {}, head = '', pending, lastRefresh = 0;
-
-  function protectedImage(value) {
-    if (typeof value !== 'string' || !/^https?:\/\//i.test(value)) return '';
-    let url;
-    try { url = new URL(value); } catch { return ''; }
-    if (url.username || url.password || url.port) return '';
-
-    let path, ref;
-    if (url.origin === gateway && url.pathname.startsWith('/media/')) {
-      path = url.pathname.slice(7);
-      ref = url.searchParams.get('ref');
-    } else if (url.hostname === 'jiwusales.github.io' && url.pathname.startsWith('/imgh/')) {
-      path = url.pathname.slice(6);
-    } else {
-      const match = url.hostname === 'raw.githubusercontent.com'
-        ? url.pathname.match(/^\/jiwusales\/imgh\/(?:refs\/heads\/)?(main|[\da-f]{40})\/(.+)$/i)
-        : ['cdn.jsdelivr.net','fastly.jsdelivr.net','testingcf.jsdelivr.net','gcore.jsdelivr.net'].includes(url.hostname)
-          ? url.pathname.match(/^\/gh\/jiwusales\/imgh(?:@(main|[\da-f]{40}))?\/(.+)$/i)
-          : url.hostname === 'github.com' && url.pathname.match(/^\/jiwusales\/imgh\/(?:raw|blob)\/(?:refs\/heads\/)?(main|[\da-f]{40})\/(.+)$/i);
-      if (!match) return '';
-      [,ref,path] = match;
-    }
-    if (!/^(?:images|images_1350)\/.+\.(?:png|jpe?g|gif|webp|avif|ico)$/i.test(path)) return '';
-    let key;
-    try { key = decodeURIComponent(path); } catch { return ''; }
-    const result = new URL('/media/'+path,gateway);
-    const sha = versions[key] || url.searchParams.get('v');
-    if (versions[key] && head) ref = head;
-    if (ref && revision.test(ref)) result.searchParams.set('ref',ref);
-    if (sha) result.searchParams.set('v',sha);
-    return result.href;
+ 'use strict';
+ const prefix='https://raw.githubusercontent.com/jiwusales/imgh/';
+ const versions=new Map();
+ function libraryURL(value) {
+  if(typeof value!=='string'||!/^https?:\/\//i.test(value))return '';
+  let u;
+  try{u=new URL(value);}catch{return '';}
+  if(u.username||u.password)return '';
+  let path,ref='main';
+  if(u.origin==='https://img88.jiwusales.workers.dev'&&u.pathname.startsWith('/media/'))path=u.pathname.slice(7);
+  else if(u.hostname==='jiwusales.github.io'&&u.pathname.startsWith('/imgh/'))path=u.pathname.slice(6);
+  else if(u.origin===location.origin&&u.pathname.startsWith('/jiwu-images/media/'))path=u.pathname.slice('/jiwu-images/media/'.length);
+  else{
+   if(u.port)return '';
+   const match=u.hostname==='raw.githubusercontent.com'
+     ? u.pathname.match(/^\/jiwusales\/imgh\/(?:refs\/heads\/)?(main|[\da-f]{40})\/(.+)$/i)
+     : ['cdn.jsdelivr.net','fastly.jsdelivr.net','testingcf.jsdelivr.net','gcore.jsdelivr.net'].includes(u.hostname)
+       ? u.pathname.match(/^\/gh\/jiwusales\/imgh(?:@(main|[\da-f]{40}))?\/(.+)$/i)
+       : u.hostname==='github.com'&&u.pathname.match(/^\/jiwusales\/imgh\/(?:raw|blob)\/(?:refs\/heads\/)?(main|[\da-f]{40})\/(.+)$/i);
+   if(!match)return '';
+   ref=match[1]||'main';path=match[2];
   }
-
-  window.jiwuProtectedImage = protectedImage;
-  window.jiwuImageURL = value => protectedImage(value) || value;
-
-  // Apply edited blob revisions to images already visible in the open page.
-  async function refresh(force = false) {
-    if (pending) return pending;
-    if (!force && Date.now() - lastRefresh < 5000) return;
-    pending = (async () => {
-      const response = await fetch(gateway+'/versions',{cache:'no-store'});
-      if (!response.ok) return;
-      const data = await response.json();
-      if (!data.versions || typeof data.versions !== 'object') return;
-      const changed = JSON.stringify(data.versions) !== JSON.stringify(versions);
-      versions = data.versions;
-      head = revision.test(data.revision || '') ? data.revision : '';
-      lastRefresh = Date.now();
-      if (changed) {
-        for (const image of document.images) {
-          const source = image.getAttribute('src'), next = protectedImage(source);
-          if (next && next !== source) image.src = next;
-        }
-        window.dispatchEvent(new Event('jiwu-images-updated'));
-      }
-    })().catch(() => {}).finally(() => { pending = undefined; });
-    return pending;
-  }
-  window.jiwuRefreshImages = refresh;
-  if (refreshEnabled) {
-    window.addEventListener('pageshow', () => refresh(true));
-    window.addEventListener('focus', () => refresh(true));
-    window.addEventListener('storage', e => { if (e.key === 'jiwu_image_updated' && e.newValue) refresh(true); });
-    document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
-    setInterval(() => { if (!document.hidden && document.getElementById('launchPaper')) refresh(); },15000);
-    refresh(true);
-  }
+  if(!/^(?:images|images_1350)\/.+\.(?:png|jpe?g|gif|webp|avif|ico)$/i.test(path))return '';
+  let key;try{key=decodeURIComponent(path);}catch{return '';}
+  if(key.split('/').some(part=>!part||part==='..'||part==='.'||/[\x00-\x1f\\]/.test(part)))return '';
+  const updated=versions.get(key),v=updated||u.searchParams.get('v');
+  return prefix+(updated?'main':ref)+'/'+path+(v&&/^[a-z0-9._-]{1,80}$/i.test(v)?'?v='+v:'');
+ }
+ window.jiwuProtectedImage=libraryURL;
+ window.jiwuImageURL=value=>libraryURL(value)||value;
+ function refresh(){
+  try{
+   const change=JSON.parse(localStorage.getItem('jiwu_image_updated')||'null');
+   if(!change?.path||!/^[a-f0-9]{40}$/i.test(change.sha)||versions.get(change.path)===change.sha)return;
+   versions.set(change.path,change.sha);
+   for(const image of document.images){
+    const src=image.getAttribute('src'),next=libraryURL(src);
+    if(next&&src!==next)image.src=next;
+   }
+   window.dispatchEvent(new Event('jiwu-images-updated'));
+  }catch{}
+ }
+ window.jiwuRefreshImages=async()=>refresh();
+ if(document.currentScript?.hasAttribute('data-refresh')){
+  window.addEventListener('pageshow',refresh);
+  window.addEventListener('focus',refresh);
+  window.addEventListener('storage',e=>{if(e.key==='jiwu_image_updated')refresh();});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});
+  refresh();
+ }
 })();
