@@ -10,7 +10,6 @@
 
 <meta name="jiwu-catalog-release" content="20261030-collection-wishes-v1">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="preconnect" href="https://i.postimg.cc" crossorigin>
 <link rel="preconnect" href="https://docs.google.com">
   <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -22,14 +21,12 @@
 
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="dns-prefetch" href="//cdn.jsdelivr.net">
-  <link rel="preconnect" href="https://i.postimg.cc" crossorigin>
-  <link rel="dns-prefetch" href="//i.postimg.cc">
   <link rel="preconnect" href="https://docs.google.com" crossorigin>
   <link rel="dns-prefetch" href="//docs.google.com">
 
   <meta property="og:title" content="JIWU吉伊卡哇圖鑑" />
   <meta property="og:description" content="來幫寶寶點點名(๑•̀∀•́ฅ ✧" />
-  <meta property="og:image" content="https://i.postimg.cc/dV18mp5f/image.png" />
+  <meta property="og:image" content="https://jiwusales.github.io/jiwusales_chiikawa/icons/catalog-5656328debb74b.png" />
   <meta property="og:url" content="https://jiwusales.github.io/jiwusales_chiikawa/" />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -672,7 +669,7 @@ html,body,button,input,select,textarea,dialog,.card .checkmark{font-family:"JIWU
 </div>
   
   <div class="logo-container" role="button" tabindex="0" aria-label="重新整理圖鑑" title="重新整理圖鑑" onclick="jiwuCatalogReloadPosition.reload()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();jiwuCatalogReloadPosition.reload()}">
-    <img src="https://i.postimg.cc/CLBFxHs3/logo-banner.png" alt="JIWU LOGO" fetchpriority="high" decoding="async" />
+    <img src="https://raw.githubusercontent.com/jiwusales/imgh/main/images_1350/logo-banner_e06bad65.png" alt="JIWU LOGO" fetchpriority="high" decoding="async" />
   </div>
   
   <h1>吉伊卡哇．寶寶收藏圖鑑</h1>
@@ -741,15 +738,15 @@ const colors = {
   "獅薩": "#FBAA60", "古本": "#eb9e97", "其他角色": "#45818e"
 };
 const images = {
-  "吉伊": "https://i.postimg.cc/vZDs4YNZ/icon.png",
-  "小八": "https://i.postimg.cc/sDTzfQKL/icon.png",
-  "兔兔": "https://i.postimg.cc/xdzVPsYr/icon.png",
-  "小桃": "https://i.postimg.cc/9MP36rrJ/icon.png",
-  "師傅": "https://i.postimg.cc/fTq4Q4Rn/icon.png",
-  "栗子": "https://i.postimg.cc/FzGMK8bS/icon.png",
-  "獅薩": "https://i.postimg.cc/660Jz4sQ/icon.png",
-  "古本": "https://i.postimg.cc/nh5t7yyY/icon.png",
-  "其他角色": "https://i.postimg.cc/63xJbd58/icon.png"
+  "吉伊": "./icons/catalog-398220b6ebf35c.png",
+  "小八": "./icons/catalog-c71a727d8cc3ff.png",
+  "兔兔": "./icons/catalog-6ba5edbfd11fdf.png",
+  "小桃": "./icons/catalog-e7741da46b0c36.png",
+  "師傅": "./icons/catalog-004478f0132bfe.png",
+  "栗子": "./icons/catalog-1efd5edef2edec.png",
+  "獅薩": "./icons/catalog-45d39e75928a8a.png",
+  "古本": "./icons/catalog-670db4a29447c6.png",
+  "其他角色": "./icons/catalog-b6fe758b5dfd72.png"
 };
 
 const tabsContainer = document.getElementById("tabs");
@@ -981,7 +978,7 @@ function renderCards(data, sheetName) {
             <path d="M6 11.2L3.3 8.5l-1.4 1.4L6 14 14 6l-1.4-1.4z"/>
           </svg>
         </button>
-        <img data-catalog-src="${fastImg(item.imgUrl || 'https://i.postimg.cc/bv5xRs04/image.png')}" alt="${item.name}" loading="lazy" decoding="async" fetchpriority="low" />
+        <img data-catalog-src="${fastImg(item.imgUrl || 'https://raw.githubusercontent.com/jiwusales/imgh/main/images_1350/image_885310d2.png')}" alt="${item.name}" loading="lazy" decoding="async" fetchpriority="low" />
         <div class="name">${formatName(item.name)}</div>
         <div class="size">${item.size}</div>
       `;
@@ -1094,7 +1091,7 @@ function createResetTab() {
   resetTab.className = "tab reset-tab";
   resetTab.innerHTML = `
     <div class="tab-circle">
-      <img src="https://i.postimg.cc/d3qMwwCv/icon.png" alt="Reset" loading="lazy" decoding="async" fetchpriority="low">
+      <img src="./icons/catalog-23293b9ca6fe00.png" alt="Reset" loading="lazy" decoding="async" fetchpriority="low">
       <svg width="70" height="70"><circle cx="35" cy="35" r="28" stroke="#e0e0e0" stroke-width="4" fill="none"></circle>
       <circle cx="35" cy="35" r="28" stroke="#EF7C8E" stroke-width="4" fill="none" stroke-linecap="round"></circle></svg>
     </div>
