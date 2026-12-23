@@ -526,7 +526,9 @@ h1 {
 button,a,input,.card,[role="button"]{touch-action:manipulation}
 #searchBtn{touch-action:none}
 .top-bar{display:flex;align-items:center;justify-content:center;gap:0;box-sizing:border-box;padding-left:40px;padding-right:40px}
-.top-bar>span{white-space:nowrap;font-size:16px}
+.top-bar>.top-guide-links{display:flex;align-items:center;justify-content:center;white-space:nowrap;font-size:clamp(11px,4.4vw,16px);line-height:20px}
+.top-guide-links a{font-size:inherit}
+.top-guide-links a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 #wishListButton{position:absolute;left:10px;top:50%;transform:translateY(-50%);display:inline-flex;align-items:center;justify-content:center;background:none;border:0;color:white;width:26px;height:24px;padding:0;cursor:pointer;flex:none}
 .wish-heart{position:absolute;left:3px;top:3px;z-index:4;width:27px;height:27px;padding:3px;border:0;border-radius:50%;background:#ffffffde;color:var(--wish-color,#d77485);display:flex;align-items:center;justify-content:center;cursor:pointer}
 .wish-heart svg,#wishListButton svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;pointer-events:none}
@@ -661,7 +663,7 @@ html,body,button,input,select,textarea,dialog,.card .checkmark{font-family:"JIWU
 </head>
 <body>
   <div class="top-bar">
-    <button id="wishListButton" type="button" aria-label="開啟想收的寶寶"></button><span>這邊有寶寶目錄可逛逛 ⮕ <a href="https://jiwusales.github.io/jiwu_menu/" target="_blank">JIWU吉物販售</a></span>
+    <button id="wishListButton" type="button" aria-label="開啟想收的寶寶"></button><nav class="top-guide-links" aria-label="吉物網站"><a href="https://jiwusales.github.io/jiwuchoooose/?pool=chi">出門小夥伴</a><span aria-hidden="true">｜</span><a href="https://jiwusales.github.io/jiwu_menu/" target="_blank" rel="noopener">JIWU官網</a><span aria-hidden="true">｜</span><a href="https://jiwusales.github.io/jiwusales_nagano/" target="_blank" rel="noopener">白熊圖鑑</a></nav>
   <button id="searchBtn" class="control-btn" aria-label="寶寶搜尋" title="寶寶搜尋"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button>
   </div>
 
@@ -681,8 +683,7 @@ html,body,button,input,select,textarea,dialog,.card .checkmark{font-family:"JIWU
   <div id="card-container"></div>
 
   <div class="bottom-bar">
-  <a href="https://jiwusales.github.io/jiwusales_nagano/" target="_blank">自嘲熊圖鑑點這邊 d(`･∀･)b</a>
-  <div id="lastUpdated" style="margin-top:3px;padding-bottom:8px;font-size:14px;font-weight:normal;opacity:.8"><span id="catalogUpdatedDate">最後更新：讀取中...</span><span style="display:inline-block"><span aria-hidden="true" style="display:inline-block;margin:0 4px">｜</span>使用人數：<span id="catalogDeviceCount">讀取中…</span></span></div>
+  <div id="lastUpdated" style="padding-bottom:8px;font-size:14px;font-weight:normal;opacity:.8"><span id="catalogUpdatedDate">最後更新：讀取中...</span><span style="display:inline-block"><span aria-hidden="true" style="display:inline-block;margin:0 4px">｜</span>使用人數：<span id="catalogDeviceCount">讀取中…</span></span></div>
 </div>
 
 
