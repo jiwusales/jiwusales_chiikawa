@@ -351,8 +351,9 @@ h1 {
 /* 卡片群組排版 */
 .group-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
   justify-content: start;
+  justify-items: center;
   box-sizing: border-box;
   gap: 6px;
 }
@@ -361,6 +362,7 @@ h1 {
     grid-template-columns: repeat(4, 1fr);
   }
 }
+.group-grid > .card { margin-inline: 0; }
 /* 卡片樣式 (手機) */
 .card {
   width: 100%;
@@ -452,7 +454,8 @@ h1 {
 /* 電腦版樣式 */
 @media (min-width: 768px) {
   .group-grid {
-    grid-template-columns: repeat(auto-fit, 135px);
+    grid-template-columns: repeat(auto-fill, 135px);
+    justify-content: center;
   }
   .card {
     width: 135px;
