@@ -625,6 +625,7 @@ html,body,button,input,select,textarea,dialog,.card .checkmark{font-family:"JIWU
 
 /* Expand only the heart hit target; retain the visible icon dimensions. */
 .card .wish-heart::before{content:"";position:absolute;inset:-3px -24px -24px -3px;background:transparent}
+@media(max-width:767px){.card .wish-heart::before{inset:-3px -10px -10px -3px}}
 #collectionReturnNotice{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:2000;display:flex;align-items:center;gap:18px;box-sizing:border-box;max-width:calc(100% - 28px);padding:12px 16px;border-radius:16px;background:rgba(58,52,48,.94);color:white;font-size:14px;box-shadow:0 4px 18px #0002;white-space:nowrap}
 #collectionReturnNotice[hidden]{display:none}
 #collectionReturnButton{border:0;background:transparent;padding:4px 0;color:#f4d6bd;font:inherit;font-weight:bold;cursor:pointer;white-space:nowrap}
